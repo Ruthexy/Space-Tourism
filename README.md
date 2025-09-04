@@ -1,69 +1,120 @@
-# React + TypeScript + Vite
+# Space Tourism Website — README
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A **pixel-perfect replica** of the [Space Tourism Figma design](https://www.frontendmentor.io/challenges/space-tourism-multipage-website-gRWj1URZ3), built with **Next.js (App Router)**, **TypeScript**, and **TailwindCSS**.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## ✨ Features
+- **Responsive Design** → Mobile, Tablet, Desktop breakpoints exactly as in Figma.
+- **Next.js App Router** → File-based routing for Home, Destination, Crew, and Technology pages.
+- **Dynamic Backgrounds** → Unique background images per page and breakpoint.
+- **Reusable Components** → Header, Navigation, Tabs, Dot Indicators, Numbered Tabs, Page Title, and Background Wrapper.
+- **TypeScript Models** → Strongly typed data for Destinations, Crew, and Technology.
+- **Accessible Navigation** → Keyboard support, aria-labels, semantic headings, focus states.
+- **Animations (Optional)** → Framer Motion support for smooth page/tab transitions.
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 🛠 Tech Stack
+- [Next.js 14+ (App Router)](https://nextjs.org/)
+- [TypeScript](https://www.typescriptlang.org/)
+- [TailwindCSS](https://tailwindcss.com/)
+- [Framer Motion](https://www.framer.com/motion/) *(optional)*
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+---
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 📂 Project Structure
+```
+src/
+  app/
+    destination/[slug]/page.tsx   # Dynamic Destination pages
+    crew/page.tsx                 # Crew page
+    technology/page.tsx           # Technology page
+    page.tsx                      # Home page
+    layout.tsx                    # Root layout
+    not-found.tsx                 # 404 fallback
+  components/
+    header/                       # Header, DesktopNav, MobileNav
+    ui/                           # PageTitle, Tabs, Indicators, Background
+  data/                           # Static data (destinations, crew, technology)
+  types/                          # Shared TypeScript types
+  lib/                            # Utilities (clsx + tailwind-merge wrapper)
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## 🚀 Getting Started
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### 1. Clone Repo
+```bash
+git clone https://github.com/yourusername/space-tourism.git
+cd space-tourism
 ```
+
+### 2. Install Dependencies
+```bash
+pnpm install
+```
+
+### 3. Run Development Server
+```bash
+pnpm dev
+```
+Visit [http://localhost:3000](http://localhost:3000).
+
+### 4. Build for Production
+```bash
+pnpm build
+pnpm start
+```
+
+---
+
+## 🎨 Assets & Data
+- Export images from Figma for **backgrounds** (mobile/tablet/desktop), **planets**, **crew portraits**, and **technology illustrations**.
+- Place them in `/public` following the naming convention in `data/*.ts`.
+- Update copy in `src/data/` to match the Figma text exactly.
+
+---
+
+## 📐 Pixel-Perfect Checklist
+- [ ] Correct fonts: Bellefair, Barlow Condensed, Barlow.
+- [ ] Background images swap at **768px (tablet)** and **1024px (desktop)**.
+- [ ] Nav underline + active state.
+- [ ] Destination tabs switch text/images correctly.
+- [ ] Crew dots cycle between members.
+- [ ] Technology numbered tabs show correct portrait/landscape image.
+
+---
+
+## 🔑 Accessibility
+- Semantic headings with one `h1` per page.
+- `aria-current`, `aria-label` applied for tabs/dots.
+- Sufficient color contrast and visible focus states.
+
+---
+
+## 📦 Deployment
+- **Vercel** (recommended) → seamless Next.js hosting.
+- Or deploy with **Netlify**, **Render**, or your own Node server.
+
+---
+
+## 🤝 Contributing
+1. Fork this repo
+2. Create a feature branch → `git checkout -b feature/your-feature`
+3. Commit changes → `git commit -m "Add feature"`
+4. Push to branch → `git push origin feature/your-feature`
+5. Open Pull Request
+
+---
+
+## 📜 License
+This project is open source under the [MIT License](LICENSE).
+
+---
+
+## 🙌 Acknowledgments
+- [Frontend Mentor](https://www.frontendmentor.io/) for the Space Tourism challenge & Figma design.
+- Fonts from [Google Fonts](https://fonts.google.com/).
+- Icons & assets from the Figma design export.
