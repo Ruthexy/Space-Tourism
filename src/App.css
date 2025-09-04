@@ -1,0 +1,28 @@
+/* @tailwind base;
+@tailwind components;
+@tailwind utilities; */
+@import "tailwindcss";
+
+
+:root {
+--bg-dark: #0b0d17;
+--bg-light: #0b3d91;
+--text-muted: #d0d6f9;
+}
+
+
+html, body, #root {
+height: 100%;
+}
+
+
+body {
+@apply bg-[var(--bg-dark)] text-white antialiased;
+background-image: radial-gradient(circle at 10% 10%, rgba(255,255,255,0.02), transparent 15%), radial-gradient(circle at 90% 80%, rgba(255,255,255,0.01), transparent 10%);
+}
+
+
+/* Small utilities used by pages */
+.container-wide {
+@apply max-w-6xl mx-auto px-6;
+}
